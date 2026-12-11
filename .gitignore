@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+_uploaded_*
+api_qa_report.md
+api_qa_report.json

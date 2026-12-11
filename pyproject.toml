@@ -1,0 +1,21 @@
+[project]
+name = "api-qa-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.167.0",
+    "google-genai>=3.9.0",
+    "httpx>=0.29.0",
+    "jsonschema>=4.26.0",
+    "pydantic>=2.14.4",
+    "pytest>=9.2.0",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "streamlit>=1.68.0",
+    "uvicorn>=0.56.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

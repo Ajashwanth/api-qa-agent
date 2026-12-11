@@ -1,0 +1,396 @@
+[
+  {
+    "test_id": "TC_01_POS_CREATE_USER",
+    "endpoint": "/users",
+    "method": "POST",
+    "category": "positive",
+    "description": "Successfully create a user with valid username and age",
+    "query_params": {},
+    "payload": {
+      "username": "johndoe",
+      "age": 30
+    },
+    "expected_status": 201,
+    "response_schemas": {
+      "201": {},
+      "422": {
+        "properties": {
+          "detail": {
+            "items": {
+              "properties": {
+                "loc": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": "array",
+                  "title": "Location"
+                },
+                "msg": {
+                  "type": "string",
+                  "title": "Message"
+                },
+                "type": {
+                  "type": "string",
+                  "title": "Error Type"
+                },
+                "input": {
+                  "title": "Input"
+                },
+                "ctx": {
+                  "type": "object",
+                  "title": "Context"
+                }
+              },
+              "type": "object",
+              "required": [
+                "loc",
+                "msg",
+                "type"
+              ],
+              "title": "ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      }
+    }
+  },
+  {
+    "test_id": "TC_02_NEG_CREATE_USER_MISSING_USERNAME",
+    "endpoint": "/users",
+    "method": "POST",
+    "category": "negative",
+    "description": "Fail to create user when required username field is missing",
+    "query_params": {},
+    "payload": {
+      "age": 25
+    },
+    "expected_status": 422,
+    "response_schemas": {
+      "201": {},
+      "422": {
+        "properties": {
+          "detail": {
+            "items": {
+              "properties": {
+                "loc": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": "array",
+                  "title": "Location"
+                },
+                "msg": {
+                  "type": "string",
+                  "title": "Message"
+                },
+                "type": {
+                  "type": "string",
+                  "title": "Error Type"
+                },
+                "input": {
+                  "title": "Input"
+                },
+                "ctx": {
+                  "type": "object",
+                  "title": "Context"
+                }
+              },
+              "type": "object",
+              "required": [
+                "loc",
+                "msg",
+                "type"
+              ],
+              "title": "ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      }
+    }
+  },
+  {
+    "test_id": "TC_03_NEG_CREATE_USER_MISSING_AGE",
+    "endpoint": "/users",
+    "method": "POST",
+    "category": "negative",
+    "description": "Fail to create user when required age field is missing",
+    "query_params": {},
+    "payload": {
+      "username": "johndoe"
+    },
+    "expected_status": 422,
+    "response_schemas": {
+      "201": {},
+      "422": {
+        "properties": {
+          "detail": {
+            "items": {
+              "properties": {
+                "loc": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": "array",
+                  "title": "Location"
+                },
+                "msg": {
+                  "type": "string",
+                  "title": "Message"
+                },
+                "type": {
+                  "type": "string",
+                  "title": "Error Type"
+                },
+                "input": {
+                  "title": "Input"
+                },
+                "ctx": {
+                  "type": "object",
+                  "title": "Context"
+                }
+              },
+              "type": "object",
+              "required": [
+                "loc",
+                "msg",
+                "type"
+              ],
+              "title": "ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      }
+    }
+  },
+  {
+    "test_id": "TC_04_NEG_CREATE_USER_SHORT_USERNAME",
+    "endpoint": "/users",
+    "method": "POST",
+    "category": "negative",
+    "description": "Fail to create user when username does not meet minimum length constraint of 3",
+    "query_params": {},
+    "payload": {
+      "username": "ab",
+      "age": 25
+    },
+    "expected_status": 422,
+    "response_schemas": {
+      "201": {},
+      "422": {
+        "properties": {
+          "detail": {
+            "items": {
+              "properties": {
+                "loc": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": "array",
+                  "title": "Location"
+                },
+                "msg": {
+                  "type": "string",
+                  "title": "Message"
+                },
+                "type": {
+                  "type": "string",
+                  "title": "Error Type"
+                },
+                "input": {
+                  "title": "Input"
+                },
+                "ctx": {
+                  "type": "object",
+                  "title": "Context"
+                }
+              },
+              "type": "object",
+              "required": [
+                "loc",
+                "msg",
+                "type"
+              ],
+              "title": "ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      }
+    }
+  },
+  {
+    "test_id": "TC_05_NEG_CREATE_USER_NEGATIVE_AGE",
+    "endpoint": "/users",
+    "method": "POST",
+    "category": "negative",
+    "description": "Fail to create user when age is below the minimum value of 0",
+    "query_params": {},
+    "payload": {
+      "username": "johndoe",
+      "age": -1
+    },
+    "expected_status": 422,
+    "response_schemas": {
+      "201": {},
+      "422": {
+        "properties": {
+          "detail": {
+            "items": {
+              "properties": {
+                "loc": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": "array",
+                  "title": "Location"
+                },
+                "msg": {
+                  "type": "string",
+                  "title": "Message"
+                },
+                "type": {
+                  "type": "string",
+                  "title": "Error Type"
+                },
+                "input": {
+                  "title": "Input"
+                },
+                "ctx": {
+                  "type": "object",
+                  "title": "Context"
+                }
+              },
+              "type": "object",
+              "required": [
+                "loc",
+                "msg",
+                "type"
+              ],
+              "title": "ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      }
+    }
+  },
+  {
+    "test_id": "TC_06_EDGE_CREATE_USER_MIN_BOUNDARIES",
+    "endpoint": "/users",
+    "method": "POST",
+    "category": "edge",
+    "description": "Successfully create user with exact minimum boundary values (username length 3 and age 0)",
+    "query_params": {},
+    "payload": {
+      "username": "abc",
+      "age": 0
+    },
+    "expected_status": 201,
+    "response_schemas": {
+      "201": {},
+      "422": {
+        "properties": {
+          "detail": {
+            "items": {
+              "properties": {
+                "loc": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": "array",
+                  "title": "Location"
+                },
+                "msg": {
+                  "type": "string",
+                  "title": "Message"
+                },
+                "type": {
+                  "type": "string",
+                  "title": "Error Type"
+                },
+                "input": {
+                  "title": "Input"
+                },
+                "ctx": {
+                  "type": "object",
+                  "title": "Context"
+                }
+              },
+              "type": "object",
+              "required": [
+                "loc",
+                "msg",
+                "type"
+              ],
+              "title": "ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      }
+    }
+  }
+]
